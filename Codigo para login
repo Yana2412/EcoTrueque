@@ -1,0 +1,25 @@
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault(); 
+
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    const response = await fetch('/login', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+    });
+
+    const result = await response.json();
+
+    const messageDiv = document.getElementById('message');
+
+    if (response.ok) {
+        messageDiv.innerHTML = '¡Inicio de sesión exitoso!';
+        //aqui se puede poner la ruta para la ventaana de inicio 
+    } else {
+        messageDiv.innerHTML = 'Error: ' + result.message;
+    }
+});
